@@ -735,7 +735,8 @@ async function run(){
     }catch(err){results[id]={error:err.message}}
   }));
   if(coords)APPS.forEach(a=>{if(!LIVE[a.id])results[a.id]=simulate(a,s,e,dep.date,coords)});
-  if(LIVE.naver&&MODE==="short")ctx.notes.push("네이버는 후보 3개 중 최단");
+  if(LIVE.naver&&MODE==="short")ctx.notes.push("네이버는 후보 5개 중 거리가 가장 짧은 경로");
+  if(LIVE.naver&&MODE==="fast")ctx.notes.push("네이버는 후보 3개 중 소요시간이 가장 짧은 경로");
   $("go").disabled=false;
   draw(results,ctx);
 }
