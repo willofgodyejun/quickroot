@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QUICKROOT</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0714">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QUICKROOT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <script>(()=>{try{const q=new URLSearchParams(location.search).get("theme");if(q==="apple"||q==="cyber")localStorage.setItem("theme",q);document.documentElement.dataset.theme=localStorage.getItem("theme")==="apple"?"apple":"cyber"}catch(_){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Syncopate:wght@700&display=swap">
@@ -983,6 +990,8 @@ Promise.all([
   if(!on.length)$("statusNote").textContent="아직 연동된 앱이 없어 모든 카드가 샘플 값이에요. .env에 API 키를 넣고 서버를 다시 켜 주세요.";
   run();
 });
+
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+{
+  "appId": "com.quickroot.app",
+  "appName": "QUICKROOT",
+  "webDir": "www",
+  "server": { "url": "https://quickroot1.onrender.com", "cleartext": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#0b0714" }
+}

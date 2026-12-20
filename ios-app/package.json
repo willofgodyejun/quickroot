@@ -1,0 +1,11 @@
+{
+  "name": "quickroot-ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QUICKROOT 아이폰 앱 껍데기 (Capacitor). 서버: https://quickroot1.onrender.com",
+  "dependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  }
+}

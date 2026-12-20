@@ -230,8 +230,10 @@ const server = http.createServer(async (req, res) => {
     const full = path.join(ROOT, "public", path.normalize(file));
     if (!full.startsWith(path.join(ROOT, "public"))) return json(res, 403, { error: "forbidden" });
     const data = await readFile(full);
-    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[path.extname(full)] || "application/octet-stream";
-    res.writeHead(200, { "Content-Type": `${type}; charset=utf-8` });
+    const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml" }[path.extname(full)] || "application/octet-stream";
+    const headers = { "Content-Type": /^(text|application\/manifest)/.test(type) ? `${type}; charset=utf-8` : type };
+    if (url.pathname === "/sw.js") headers["Cache-Control"] = "no-cache";
+    res.writeHead(200, headers);
     res.end(data);
   } catch (e) {
     if (e.code === "ENOENT") return json(res, 404, { error: "not found" });
