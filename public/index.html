@@ -47,6 +47,10 @@ h1{font-size:40px;font-weight:800;margin:0;text-align:center;text-wrap:balance;l
 .locbtn:hover{background:#eaf1f8}
 .locbtn:disabled{opacity:.5;cursor:default}
 .locbtn.busy svg{animation:spin 1s linear infinite}
+.loctext{display:none;font-size:12px;font-weight:600;margin-left:5px;white-space:nowrap}
+.acwrap input:placeholder-shown ~ .locbtn{width:auto;padding:0 10px}
+.acwrap input:placeholder-shown ~ .locbtn .loctext{display:inline}
+.acwrap input:placeholder-shown{padding-right:98px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .acwrap .addr{position:absolute;right:44px;top:50%;transform:translateY(-50%);max-width:48%;font-size:12px;color:#6b7785;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
 .ac{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;color:#15202b;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.28);list-style:none;margin:0;padding:4px;z-index:50;max-height:300px;overflow:auto}
@@ -210,6 +214,9 @@ h1{font-weight:700;letter-spacing:-.025em}
 .fuelnote{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:8px 0 0}
 .linkbtn{flex:none;font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--a1);cursor:pointer;padding:0}
 .fuelnote[hidden]{display:none}
+.emptyhint{margin:6px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.emptyhint b{color:var(--a1)}
+.emptyhint[hidden]{display:none}
 .steps summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:8px 0;font-size:13px;font-weight:600;color:var(--ink);border-top:1px solid var(--line)}
 .steps summary::-webkit-details-marker{display:none}
 .steps summary .cnt{margin-left:auto;font-weight:400;color:var(--muted)}
@@ -385,9 +392,9 @@ h1{font-weight:700;letter-spacing:-.025em}
   </section>
 
   <form class="sign" id="form" autocomplete="off">
-    <div class="f-start"><label for="start">출발</label><div class="acwrap"><input id="start" value="킨텍스" required role="combobox" aria-autocomplete="list" aria-controls="ac-start" aria-expanded="false"><span class="addr" aria-hidden="true"></span><button type="button" class="locbtn" data-for="start" aria-label="출발을 내 위치로 입력" title="내 위치"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><ul class="ac" id="ac-start" role="listbox" hidden></ul></div></div>
+    <div class="f-start"><label for="start">출발</label><div class="acwrap"><input id="start" placeholder="출발지 (장소·주소)" required role="combobox" aria-autocomplete="list" aria-controls="ac-start" aria-expanded="false"><span class="addr" aria-hidden="true"></span><button type="button" class="locbtn" data-for="start" aria-label="출발을 내 위치로 입력" title="내 위치"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="loctext">내 위치</span></button><ul class="ac" id="ac-start" role="listbox" hidden></ul></div></div>
     <button type="button" class="swap" id="swap" aria-label="출발지와 도착지 바꾸기">⇅</button>
-    <div class="f-end"><label for="end">도착</label><div class="acwrap"><input id="end" value="강남역" required role="combobox" aria-autocomplete="list" aria-controls="ac-end" aria-expanded="false"><span class="addr" aria-hidden="true"></span><button type="button" class="locbtn" data-for="end" aria-label="도착을 내 위치로 입력" title="내 위치"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><ul class="ac" id="ac-end" role="listbox" hidden></ul></div></div>
+    <div class="f-end"><label for="end">도착</label><div class="acwrap"><input id="end" placeholder="도착지 (장소·주소)" required role="combobox" aria-autocomplete="list" aria-controls="ac-end" aria-expanded="false"><span class="addr" aria-hidden="true"></span><button type="button" class="locbtn" data-for="end" aria-label="도착을 내 위치로 입력" title="내 위치"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="loctext">내 위치</span></button><ul class="ac" id="ac-end" role="listbox" hidden></ul></div></div>
     <div class="f-time"><label id="whenLabel">출발 시각</label>
       <div class="when" role="group" aria-labelledby="whenLabel">
         <button type="button" class="wbtn on" id="wNow" data-when="now" aria-pressed="true">지금 출발</button>
@@ -439,6 +446,7 @@ h1{font-weight:700;letter-spacing:-.025em}
     <div class="legend"><span><i style="background:var(--ok)"></i>원활</span><span><i style="background:var(--slow)"></i>서행</span><span><i style="background:var(--jam)"></i>정체</span><span><i style="background:var(--none)"></i>정보 없음</span></div>
   </section>
 
+  <p class="emptyhint" id="emptyHint">출발지와 도착지를 입력하거나 <b>내 위치</b> 버튼을 눌러 비교해 보세요.</p>
   <section class="grid" id="grid"></section>
 
   <p class="foot">유류비는 위 '유류비 설정'(유종·공인연비·단가) 기준 추정치예요.</p>
@@ -707,6 +715,7 @@ function draw(results,ctx){
 
 async function run(){
   const s=$("start").value.trim(),e=$("end").value.trim();if(!s||!e)return;
+  $("emptyHint").hidden=true;
   if(WHEN==="later"&&!/^\d{2}:\d{2}$/.test($("time").value))setTime(nextSlot());
   const dep=WHEN==="now"?{param:"now",date:new Date(),label:"지금 출발"}:departureInfo($("time").value||nextSlot());
   const ctx={s,e,date:dep.date,when:dep.label,modeLabel:MODE_LABEL[MODE],notes:[],future:dep.param!=="now"};
@@ -806,7 +815,9 @@ document.querySelectorAll(".locbtn").forEach(btn=>{
       const p={name:"내 위치",address,x,y,category:""};
       $(id).value=p.name;SEL[id]=p;
       showAddr(id,address||`${y.toFixed(4)}, ${x.toFixed(4)}`);
+      updateSaveBtn();
       done();
+      if($("start").value.trim()&&$("end").value.trim())run(); // 반대쪽이 이미 입력돼 있으면 바로 비교
     },err=>{
       done();
       flashAddr(id,err.code===1?"위치 권한이 거부됐어요":err.code===3?"위치 확인 시간이 초과됐어요":"위치를 가져오지 못했어요");
